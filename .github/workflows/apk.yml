@@ -12,7 +12,7 @@ jobs:
       - env:
           CLE: ${{ secrets.CLE }}
         run: |
-          unzip -q "$(ls MusicFlow-v4*.zip | head -n1)"
+          unzip -q "$(ls MusicFlow-v*.zip | sort -V | tail -n1)"
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           ./gradle-8.9/bin/gradle -p MusicFlow assembleDebug
