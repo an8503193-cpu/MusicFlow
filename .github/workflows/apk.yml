@@ -9,8 +9,10 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: |
-          unzip -q "$(ls MusicFlow-v2*.zip | head -n1)"
+      - env:
+          CLE: ${{ secrets.CLE }}
+        run: |
+          unzip -q "$(ls MusicFlow-v3*.zip | head -n1)"
           wget -q https://services.gradle.org/distributions/gradle-8.9-bin.zip
           unzip -q gradle-8.9-bin.zip
           ./gradle-8.9/bin/gradle -p MusicFlow assembleDebug
